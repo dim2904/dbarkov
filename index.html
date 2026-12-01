@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>dim2904</title>
-  <meta name="description" content="Personal website of dim2904">
+  <title>Dmitri Barkov · Drone Pilot &amp; QA Engineer</title>
+  <meta name="description" content="Dmitri Barkov: FAA-certified drone pilot, FPV builder and senior QA engineer in the San Francisco Bay Area.">
   <style>
     :root {
       --bg: #f7f7f5;
@@ -32,102 +32,177 @@
       color: var(--text);
       line-height: 1.6;
     }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 56px 20px 40px;
-    }
+    main { max-width: 760px; margin: 0 auto; padding: 56px 20px 40px; }
     header { margin-bottom: 48px; }
     .avatar {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 28px;
-      font-weight: 700;
-      margin-bottom: 20px;
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      display: grid; place-items: center;
+      font-size: 26px; font-weight: 700; margin-bottom: 20px;
     }
     h1 { font-size: 2.2rem; margin: 0 0 8px; line-height: 1.2; }
-    .tagline { color: var(--muted); font-size: 1.1rem; margin: 0; }
+    .tagline { color: var(--text); font-size: 1.15rem; margin: 0 0 6px; }
+    .location { color: var(--muted); margin: 0; }
     section { margin-bottom: 44px; }
     h2 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin: 0 0 14px;
+      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); margin: 0 0 14px;
     }
     .cards { display: grid; gap: 14px; }
-    @media (min-width: 600px) { .cards { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 20px;
     }
     .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
     .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .timeline { list-style: none; margin: 0; padding: 0; }
+    .timeline li {
+      display: grid; grid-template-columns: 1fr; gap: 2px;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+    }
+    .timeline li:last-child { border-bottom: 0; }
+    @media (min-width: 640px) {
+      .timeline li { grid-template-columns: 150px 1fr; gap: 16px; }
+    }
+    .when { color: var(--muted); font-size: 0.9rem; }
+    .role { font-weight: 600; }
+    .what { color: var(--muted); font-size: 0.95rem; margin: 2px 0 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .tags li {
+      font-size: 0.9rem; padding: 5px 12px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border);
+    }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .links { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
     .links a {
-      display: inline-block;
-      padding: 8px 16px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--card);
+      display: inline-block; padding: 8px 16px;
+      border: 1px solid var(--border); border-radius: 999px; background: var(--card);
     }
     footer {
-      color: var(--muted);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
+      color: var(--muted); font-size: 0.85rem;
+      border-top: 1px solid var(--border); padding-top: 20px;
     }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <div class="avatar" aria-hidden="true">D</div>
-      <h1>Hi, I'm Dmitri 👋</h1>
-      <p class="tagline">Welcome to my corner of the internet.</p>
+      <div class="avatar" aria-hidden="true">DB</div>
+      <h1>Dmitri Barkov</h1>
+      <p class="tagline">FAA-certified drone pilot · FPV builder · Senior QA engineer</p>
+      <p class="location">Walnut Creek, CA (San Francisco Bay Area) · open to relocating</p>
     </header>
 
     <section>
-      <h2>About me</h2>
+      <h2>About</h2>
       <p>
-        Write a few sentences about yourself here: what you do, what you're
-        learning, and what you like to build in your free time.
+        I fly drones, I build them, and I've spent 12 years testing systems end to end:
+        backend, frontend, APIs, firmware and hardware. I've been flying since 2020 and
+        have done more than 100 FPV builds and major rebuilds.
+      </p>
+      <p>
+        I fly like a tester. When something misbehaves, I reproduce it, isolate it and
+        report exactly what the aircraft did. I'm looking for work where flying and
+        testing are the same job.
       </p>
     </section>
 
     <section>
-      <h2>Projects</h2>
+      <h2>Drone work</h2>
       <div class="cards">
         <div class="card">
-          <h3>Project one</h3>
-          <p>A short description of something you made or are working on.</p>
+          <h3>Build &amp; tune</h3>
+          <p>Soldering and wiring, Betaflight PID tuning and CLI, Blackbox log analysis,
+            ESC firmware (BLHeli_32, AM32), ExpressLRS, DJI O3 digital video.</p>
         </div>
         <div class="card">
-          <h3>Project two</h3>
-          <p>Another project. Add a link to its repo or a demo if you have one.</p>
+          <h3>Test &amp; report</h3>
+          <p>Filed bugs upstream with Betaflight and Velocidrone. Ran a measured
+            hover-time study across props, batteries, motors and weight.</p>
+        </div>
+        <div class="card">
+          <h3>Plan &amp; fly</h3>
+          <p>Airspace checks and LAANC, site and equipment prep, pre-flight checklists and
+            risk assessment. Test, inspection, cinematic, freestyle and long-range flights.</p>
+        </div>
+        <div class="card">
+          <h3>Aircraft</h3>
+          <p>Self-built FPV quads, DJI FPV, DJI Mavic Air 2 and DJI Mini 2.</p>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Find me</h2>
+      <h2>Experience</h2>
+      <ul class="timeline">
+        <li>
+          <span class="when">2025 – now</span>
+          <div>
+            <div class="role">Drone Pilot, Builder &amp; Systems Tester · Independent</div>
+            <p class="what">FPV builds, tuning, flight testing and QC consulting.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2025</span>
+          <div>
+            <div class="role">Camera Assistant · <i>The Pitt</i>, Season 2 (HBO Max)</div>
+            <p class="what">Started as a background actor and moved up to camera assistant by the end of the season.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2024 – 2025</span>
+          <div>
+            <div class="role">QA Lead · Synco</div>
+            <p class="what">Built QA from zero, grew regression from 40 to 500+ cases, owned the release go/no-go call.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2023 – 2024</span>
+          <div>
+            <div class="role">QA Lead · DaisyChain</div>
+            <p class="what">Built the automation framework from scratch and stood up a QA team in Brazil in under 9 months.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2017 – 2023</span>
+          <div>
+            <div class="role">Senior QA Engineer / Product Owner · Appetize (SpotOn)</div>
+            <p class="what">Tested payment devices end to end, built a lab that recreated a stadium, supported 100+ high-risk releases.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2014 – 2017</span>
+          <div>
+            <div class="role">Senior Hardware QA Engineer · AER Worldwide</div>
+            <p class="what">Bench testing and failure diagnosis down to the board and component level.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Certifications &amp; education</h2>
+      <ul class="tags">
+        <li>FAA Part 107 Remote Pilot</li>
+        <li>DroneDeploy Certified Pilot</li>
+        <li>DroneDeploy Ground Certified</li>
+        <li>Certified Scrum Product Owner</li>
+        <li>Master's degree in physics</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
       <ul class="links">
+        <li><a href="https://www.linkedin.com/in/dbqa">LinkedIn</a></li>
         <li><a href="https://github.com/dim2904">GitHub</a></li>
-        <li><a href="mailto:you@example.com">Email</a></li>
       </ul>
     </section>
 
     <footer>
-      © <span id="year">2026</span> Dmitri · Hosted on GitHub Pages
+      © <span id="year">2026</span> Dmitri Barkov
     </footer>
   </main>
   <script>
