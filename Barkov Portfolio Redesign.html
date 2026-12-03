@@ -1,0 +1,359 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Barkov Portfolio Redesign</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column (max 880px) like a flight-test report: header, telemetry strip, then sections with a left label rail on wide screens. */
+:root {
+  color-scheme: dark;
+  --bg: #0d1015;          /* graphite, slight blue bias */
+  --surface: #141920;     /* raised panels */
+  --line: #232a34;        /* hairlines */
+  --fg: #e7eaef;          /* primary text */
+  --muted: #9aa4b2;       /* secondary text */
+  --accent: #e9b44c;      /* aviation caution amber, used sparingly */
+  --accent-ink: #1a1408;  /* text on amber */
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -9999px; top: 0; }
+.skip:focus { left: 16px; top: 16px; background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 6px; z-index: 5; }
+
+/* Top bar */
+.topbar { border-bottom: 1px solid var(--line); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.mark { font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.08em; color: var(--muted); text-decoration: none; }
+.mark b { color: var(--accent); font-weight: 600; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; }
+.nav a { font-size: 0.875rem; color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--fg); }
+@media (max-width: 640px) { .nav { display: none; } }
+
+/* Hero */
+.hero .wrap { padding-block: 64px 40px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: balance; }
+.lede { font-size: 1.2rem; color: var(--fg); max-width: 38em; margin: 0 0 10px; text-wrap: pretty; }
+.where { color: var(--muted); margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.where span { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #5fcf8e; box-shadow: 0 0 0 3px rgba(95, 207, 142, 0.18); }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; font-weight: 500; font-size: 0.95rem; text-decoration: none; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.btn:hover { border-color: var(--accent); color: var(--fg); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { background: #f3c766; color: var(--accent-ink); }
+.btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* Telemetry strip */
+.telemetry { border-block: 1px solid var(--line); background: var(--surface); }
+.telemetry ul { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; }
+.telemetry li { padding: 20px 16px; border-left: 1px solid var(--line); min-width: 0; }
+.telemetry li:first-child { border-left: 0; padding-left: 0; }
+.telemetry .v { display: block; font-family: var(--font-mono); font-size: 1.6rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--fg); line-height: 1.2; }
+.telemetry .v small { font-size: 0.9rem; color: var(--accent); margin-left: 2px; }
+.telemetry .k { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+@media (max-width: 640px) {
+  .telemetry ul { grid-template-columns: 1fr 1fr; }
+  .telemetry li { border-left: 0; padding-left: 0; }
+  .telemetry li:nth-child(even) { border-left: 1px solid var(--line); padding-left: 16px; }
+  .telemetry li:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+/* Sections */
+main section { padding-block: 56px 8px; }
+.sec { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 760px) { .sec { grid-template-columns: 180px 1fr; gap: 32px; } }
+.sec > * { min-width: 0; }
+h2 { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 6px 0 0; }
+h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; line-height: 1.3; margin: 0; }
+p { margin: 0 0 14px; }
+.prose p { max-width: 62ch; }
+.prose p:last-child { margin-bottom: 0; }
+
+/* Capability grid */
+.grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+@media (min-width: 560px) { .grid { grid-template-columns: 1fr 1fr; } }
+.cell { background: var(--bg); padding: 20px; display: grid; gap: 8px; align-content: start; }
+.cell p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* Case study, written like a defect report */
+.case { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.case-head { padding: 20px 22px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.case-id { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); letter-spacing: 0.06em; }
+.case-head p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.case dl { margin: 0; display: grid; grid-template-columns: 1fr; }
+.case dl > div { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 14px 22px; border-top: 1px solid var(--line); }
+.case dl > div:first-child { border-top: 0; }
+@media (min-width: 560px) { .case dl > div { grid-template-columns: 130px 1fr; gap: 16px; } }
+.case dt { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.case dd { margin: 0; font-size: 0.95rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
+.chips li { font-family: var(--font-mono); font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--fg); background: var(--bg); }
+.also { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.also li { padding-left: 18px; position: relative; color: var(--muted); font-size: 0.95rem; }
+.also li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 1px; background: var(--accent); }
+.also strong { color: var(--fg); font-weight: 500; }
+
+/* Experience */
+.jobs { margin: 0; padding: 0; list-style: none; }
+.job { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 20px 0; border-top: 1px solid var(--line); }
+.job:first-child { border-top: 0; padding-top: 4px; }
+.when { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.org { color: var(--muted); font-weight: 400; }
+.job ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.95rem; display: grid; gap: 4px; }
+.job ul li::marker { color: var(--accent); }
+
+/* Credentials */
+.creds { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 560px) { .creds { grid-template-columns: 1fr 1fr; } }
+.cred { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 2px; }
+.cred .n { font-weight: 500; }
+.cred .m { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+
+/* Toolkit */
+.kit { display: grid; gap: 14px; }
+.kit h3 { font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+
+/* Contact & footer */
+.contact p { color: var(--muted); }
+footer { margin-top: 64px; border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 20px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.85rem; color: var(--muted); }
+footer .coord { font-family: var(--font-mono); }
+</style>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Dmitri Barkov, back to top"><b>DB</b> / sUAS · QA</a>
+    <ul class="nav" aria-label="Sections">
+      <li><a href="#drone-work">Drone work</a></li>
+      <li><a href="#case">Case study</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">FAA Part 107 Remote Pilot · Systems Test Engineer</p>
+    <h1>Dmitri Barkov</h1>
+    <p class="lede">I fly drones, I build them, and I've spent 12 years testing systems end to end. I'm looking for work where flying and testing are the same job.</p>
+    <p class="where">
+      <span><span class="dot" aria-hidden="true"></span>Available now</span>
+      <span>California · Los Angeles and SF Bay Area</span>
+      <span>Open to relocating and field travel</span>
+    </p>
+    <ul class="cta">
+      <li><a class="btn primary" href="https://www.linkedin.com/in/dbqa" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg>LinkedIn</a></li>
+      <li><a class="btn" href="https://github.com/dim2904" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="telemetry" aria-label="At a glance">
+  <div class="wrap">
+    <ul>
+      <li><span class="v">12<small>yr</small></span><span class="k">testing hardware, firmware and software</span></li>
+      <li><span class="v">100+</span><span class="k">FPV builds and major rebuilds</span></li>
+      <li><span class="v">500+<small>h</small></span><span class="k">flight time on self-built aircraft</span></li>
+      <li><span class="v">100k+</span><span class="k">enterprise devices through my validation pipeline</span></li>
+    </ul>
+  </div>
+</div>
+
+<main id="main">
+  <section aria-labelledby="about-h">
+    <div class="wrap sec">
+      <h2 id="about-h">About</h2>
+      <div class="prose">
+        <p>I've tested backend, frontend, APIs, firmware and hardware, and I've built QA from zero at two companies. I've been flying since 2020, on DJI aircraft and on FPV quads I build, solder and tune myself.</p>
+        <p>I fly like a tester. When something misbehaves, I reproduce it, isolate it and report exactly what the aircraft did, with the steps to make it happen again.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="drone-work" aria-labelledby="drone-h">
+    <div class="wrap sec">
+      <h2 id="drone-h">Drone work</h2>
+      <div class="grid">
+        <div class="cell">
+          <h3>Build &amp; tune</h3>
+          <p>Soldering and wiring, Betaflight PID tuning and CLI, Blackbox log analysis, ESC firmware (BLHeli_32, AM32), ExpressLRS, DJI O3 digital video.</p>
+        </div>
+        <div class="cell">
+          <h3>Test &amp; report</h3>
+          <p>Bugs filed upstream with Betaflight and VelociDrone. A measured hover-time study across props, batteries, motors and weight.</p>
+        </div>
+        <div class="cell">
+          <h3>Plan &amp; fly</h3>
+          <p>Airspace checks and LAANC, site and equipment prep, pre-flight checklists and risk assessment. Test, inspection, cinematic, freestyle and long-range flights.</p>
+        </div>
+        <div class="cell">
+          <h3>Aircraft</h3>
+          <p>Self-built FPV quads, DJI FPV, DJI Mavic Air 2 and DJI Mini 2.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="case" aria-labelledby="case-h">
+    <div class="wrap sec">
+      <h2 id="case-h">Case study</h2>
+      <div>
+        <article class="case">
+          <div class="case-head">
+            <span class="case-id">FLIGHT TEST · ROOT CAUSE</span>
+            <h3>Motor desynchronization on a custom FPV build</h3>
+            <p>A motor failure in flight, handled the way I'd handle a production defect.</p>
+          </div>
+          <dl>
+            <div><dt>Reproduce</dt><dd>Brought the failure back deliberately, under controlled conditions, until it happened on demand.</dd></div>
+            <div><dt>Isolate</dt><dd>Isolated the cause under the same conditions.</dd></div>
+            <div><dt>Fix &amp; verify</dt><dd>Implemented the fix and confirmed it against written acceptance criteria.</dd></div>
+            <div><dt>Regression</dt><dd>Scenarios for the operating states where it is most likely to come back:
+              <ul class="chips"><li>cold start</li><li>deceleration</li><li>low battery</li></ul></dd></div>
+            <div><dt>Deliverable</dt><dd>A complete case file: repro steps, root cause, acceptance criteria and regression scenarios.</dd></div>
+          </dl>
+        </article>
+        <ul class="also">
+          <li><strong>Hover-time study.</strong> Measured flight time across props, batteries, motors and all-up weight, with the trade-offs documented.</li>
+          <li><strong>Upstream reports.</strong> Defects and findings filed with Betaflight (flight controller firmware) and VelociDrone (FPV simulator).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
+    <div class="wrap sec">
+      <h2 id="exp-h">Experience</h2>
+      <ol class="jobs">
+        <li class="job">
+          <span class="when">May 2025 – present</span>
+          <h3>Drone Pilot, Builder &amp; Systems Tester <span class="org">· Independent</span></h3>
+          <ul>
+            <li>FPV builds, tuning, flight testing and repair on self-built airframes.</li>
+            <li>Flight projects end to end: mission planning, site prep, pre-flight checks and risk assessment.</li>
+            <li>QC consulting: defined quality criteria from scratch, with the process and documentation to apply them.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <span class="when">Oct 2025 – Jan 2026</span>
+          <h3>Camera Assistant <span class="org">· <i>The Pitt</i>, Season 2 (HBO Max)</span></h3>
+          <ul>
+            <li>Started as a background actor and moved up to camera assistant by the end of the season.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <span class="when">Feb 2024 – Apr 2025</span>
+          <h3>Founding QA Engineer / QA Lead <span class="org">· Synco</span></h3>
+          <ul>
+            <li>First QA hire at a 15-person startup; built the QA function from zero.</li>
+            <li>Grew regression from 40 to 500+ cases across iOS, Android, web and Electron desktop.</li>
+            <li>Shipped 17 production releases and owned the go/no-go call.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <span class="when">Jan 2023 – Jan 2024</span>
+          <h3>QA Lead <span class="org">· DaisyChain</span></h3>
+          <ul>
+            <li>Built the automation framework from scratch for a Shopify-based e-commerce platform.</li>
+            <li>Stood up and integrated a QA team in Brazil in under 9 months.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <span class="when">Feb 2017 – Jan 2023</span>
+          <h3>Senior QA Engineer / Product Owner <span class="org">· Appetize (now SpotOn)</span></h3>
+          <ul>
+            <li>Tested payment and POS devices end to end for stadiums, arenas and large live venues.</li>
+            <li>Built a lab that recreated a stadium; supported 100+ high-risk production releases.</li>
+            <li>Product owner for a 20-person live operations team.</li>
+          </ul>
+        </li>
+        <li class="job">
+          <span class="when">Jan 2014 – Feb 2017</span>
+          <h3>Senior Hardware QA Engineer <span class="org">· AER Worldwide</span></h3>
+          <ul>
+            <li>Built the QA lab and validation pipeline for 100,000+ routers, servers, storage systems and laptops.</li>
+            <li>Bench testing and failure diagnosis down to the board and component level.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="credentials" aria-labelledby="cred-h">
+    <div class="wrap sec">
+      <h2 id="cred-h">Credentials</h2>
+      <ul class="creds">
+        <li class="cred"><span class="n">FAA Part 107 Remote Pilot</span><span class="m">Small UAS rating · Aug 2026</span></li>
+        <li class="cred"><span class="n">Certified Scrum Product Owner</span><span class="m">Scrum Alliance · since 2018</span></li>
+        <li class="cred"><span class="n">DroneDeploy Certified Pilot</span><span class="m">DroneDeploy Academy</span></li>
+        <li class="cred"><span class="n">DroneDeploy Ground Certified</span><span class="m">DroneDeploy Academy</span></li>
+        <li class="cred"><span class="n">M.S. in Physics</span><span class="m">Belarusian State University, Minsk</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="kit-h">
+    <div class="wrap sec">
+      <h2 id="kit-h">Toolkit</h2>
+      <div class="kit">
+        <div><h3>Flight &amp; hardware</h3>
+          <ul class="chips"><li>Betaflight</li><li>Blackbox</li><li>ExpressLRS</li><li>BLHeli_32 / AM32</li><li>DJI O3</li><li>VelociDrone</li><li>Oscilloscope</li><li>Multimeter</li><li>Bench power</li></ul></div>
+        <div><h3>Test &amp; automation</h3>
+          <ul class="chips"><li>TestRail</li><li>Jira</li><li>Postman</li><li>Selenium</li><li>Playwright</li><li>Jenkins</li><li>GitHub Actions</li><li>Python</li><li>Bash</li><li>SQL</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <div class="wrap sec">
+      <h2 id="contact-h">Contact</h2>
+      <div class="prose">
+        <p>Hiring for flight test, UAS operations or hardware QA? Message me on LinkedIn.</p>
+        <ul class="cta">
+          <li><a class="btn primary" href="https://www.linkedin.com/in/dbqa" rel="me noopener">Message on LinkedIn</a></li>
+          <li><a class="btn" href="https://github.com/dim2904" rel="me noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Dmitri Barkov</span>
+    <span class="coord">Part 107 · sUAS</span>
+  </div>
+</footer>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body></html>
