@@ -83,7 +83,7 @@ table{border-collapse:collapse;width:100%}
 @media (max-width:1290px){.sheet{border-left:0;border-right:0}}
 
 /* document header */
-.dochead{display:grid;grid-template-columns:auto 1fr auto auto;align-items:stretch;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--paper);z-index:10}
+.dochead{display:grid;grid-template-columns:auto 1fr auto auto auto;align-items:stretch;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--paper);z-index:10}
 .dochead>*{padding:12px var(--pad);display:flex;align-items:center}
 .dochead>*+*{border-left:1px solid var(--rule)}
 .dochead .who{font-weight:800;font-stretch:125%;letter-spacing:.01em;text-decoration:none}
@@ -93,8 +93,10 @@ table{border-collapse:collapse;width:100%}
 .dochead .rev{font-size:14px;color:var(--soft)}
 .status{gap:8px;font-size:14px;font-weight:600}
 .status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--go)}
-@media (max-width:900px){.dochead{grid-template-columns:auto 1fr auto}.dochead .rev{display:none}}
-@media (max-width:640px){.dochead{grid-template-columns:1fr auto}.dochead nav{display:none}}
+.dochead .ver{font-size:14px;font-weight:700;text-decoration:none;background:var(--ink);color:var(--paper)}
+.dochead .ver:hover{background:var(--signal);color:var(--ink)}
+@media (max-width:900px){.dochead{grid-template-columns:auto 1fr auto auto}.dochead .rev{display:none}}
+@media (max-width:640px){.dochead{grid-template-columns:1fr auto auto}.dochead nav{display:none}}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border-bottom:1px solid var(--rule)}
@@ -238,12 +240,13 @@ table{border-collapse:collapse;width:100%}
   <a class="who" href="#main">Dmitri Barkov</a>
   <nav aria-label="Sections">
     <a href="#work">What I do</a>
-    <a href="#case">Case study</a>
+    <a href="#case">Applications</a>
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
   </nav>
   <span class="rev">Revised December 2026</span>
   <span class="status">Available</span>
+  <a class="ver" href="v2/" title="See version 2 of this site">Version 2</a>
 </header>
 
 <main id="main">
